@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — PetraTrade</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><span class="logo-icon">⬡</span><span>Petra<strong>Trade</strong></span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#market">Markets</a></li>
+        <li><a href="trading.html">Trading</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" style="color:var(--accent)">Contact</a></li>
+      </ul>
+      <a href="trading.html" class="btn btn-primary nav-cta">Start Trading</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero-contact">
+    <div class="container">
+      <span class="section-tag">Get In Touch</span>
+      <h1 class="page-title">Talk to Our <span class="gradient-text">Trading Experts</span></h1>
+      <p class="page-subtitle">Whether you're looking to open a trading account, discuss logistics solutions, or simply learn more about energy markets — our team is ready to help.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section" style="padding-top:60px">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrap reveal-left">
+          <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:8px">Send Us a Message</h2>
+          <p style="color:var(--text-dim);font-size:0.9rem;margin-bottom:32px">We respond to all enquiries within 4 business hours. For urgent trading matters, call our 24/7 desk directly.</p>
+
+          <form id="contactForm" class="contact-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" class="form-control" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" class="form-control" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Business Email *</label>
+              <input type="email" id="email" class="form-control" placeholder="john@company.com" required />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="company">Company</label>
+                <input type="text" id="company" class="form-control" placeholder="Your company" />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 000-0000" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="enquiryType">Enquiry Type *</label>
+              <select id="enquiryType" class="form-control" required>
+                <option value="">Select enquiry type...</option>
+                <option>Open a Trading Account</option>
+                <option>Crude Oil Trading</option>
+                <option>Natural Gas &amp; LNG</option>
+                <option>Refined Products</option>
+                <option>Logistics &amp; Distribution</option>
+                <option>Risk Management</option>
+                <option>Market Research</option>
+                <option>API &amp; Technology</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="volume">Expected Monthly Volume</label>
+              <select id="volume" class="form-control">
+                <option value="">Select volume range...</option>
+                <option>Under $1M / month</option>
+                <option>$1M – $10M / month</option>
+                <option>$10M – $50M / month</option>
+                <option>$50M – $250M / month</option>
+                <option>$250M+ / month</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" class="form-control form-textarea" placeholder="Tell us about your trading needs, the commodities you're interested in, and any specific requirements..." required></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="consent" required />
+              <label for="consent" class="check-label">I agree to the <a href="#">Privacy Policy</a> and consent to PetraTrade contacting me regarding my enquiry.</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg form-submit">Send Message</button>
+            <div id="formSuccess" class="form-success" style="display:none">
+              ✓ Thank you! Your message has been sent. We'll be in touch within 4 business hours.
+            </div>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="contact-info-wrap reveal-right">
+          <!-- Offices -->
+          <div class="offices-panel">
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:20px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px">Global Offices</h3>
+            <div class="office-tabs">
+              <button class="off-tab active" data-office="london">London</button>
+              <button class="off-tab" data-office="houston">Houston</button>
+              <button class="off-tab" data-office="singapore">Singapore</button>
+              <button class="off-tab" data-office="dubai">Dubai</button>
+            </div>
+            <div class="office-detail active" id="office-london">
+              <div class="office-name">London HQ</div>
+              <div class="office-addr">1 Canada Square<br />Canary Wharf<br />London E14 5AB<br />United Kingdom</div>
+              <div class="office-contact">
+                <div>📞 +44 20 7946 0820</div>
+                <div>✉️ london@petratrade.com</div>
+                <div>🕐 Mon–Fri 07:00–19:00 GMT</div>
+              </div>
+            </div>
+            <div class="office-detail" id="office-houston">
+              <div class="office-name">Houston</div>
+              <div class="office-addr">1000 Louisiana Street<br />Suite 5800<br />Houston, TX 77002<br />United States</div>
+              <div class="office-contact">
+                <div>📞 +1 713 946 0820</div>
+                <div>✉️ houston@petratrade.com</div>
+                <div>🕐 Mon–Fri 07:00–18:00 CST</div>
+              </div>
+            </div>
+            <div class="office-detail" id="office-singapore">
+              <div class="office-name">Singapore</div>
+              <div class="office-addr">Marina Bay Financial Centre<br />8 Marina Blvd, Tower 1<br />Singapore 018981</div>
+              <div class="office-contact">
+                <div>📞 +65 6946 0820</div>
+                <div>✉️ singapore@petratrade.com</div>
+                <div>🕐 Mon–Fri 08:00–18:00 SGT</div>
+              </div>
+            </div>
+            <div class="office-detail" id="office-dubai">
+              <div class="office-name">Dubai</div>
+              <div class="office-addr">DIFC Gate Building<br />Unit 7, Gate Village 7<br />Dubai, UAE 506710</div>
+              <div class="office-contact">
+                <div>📞 +971 4 946 0820</div>
+                <div>✉️ dubai@petratrade.com</div>
+                <div>🕐 Sun–Thu 08:00–17:00 GST</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct contacts -->
+          <div class="direct-contacts">
+            <h3 style="font-size:0.82rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px">Direct Lines</h3>
+            <div class="dc-item">
+              <div class="dc-icon">🛢️</div>
+              <div>
+                <div class="dc-label">Crude Oil Desk</div>
+                <div class="dc-value">+44 20 7946 0821</div>
+              </div>
+            </div>
+            <div class="dc-item">
+              <div class="dc-icon">🔥</div>
+              <div>
+                <div class="dc-label">Natural Gas &amp; LNG Desk</div>
+                <div class="dc-value">+44 20 7946 0822</div>
+              </div>
+            </div>
+            <div class="dc-item">
+              <div class="dc-icon">⛽</div>
+              <div>
+                <div class="dc-label">Refined Products Desk</div>
+                <div class="dc-value">+44 20 7946 0823</div>
+              </div>
+            </div>
+            <div class="dc-item">
+              <div class="dc-icon">📊</div>
+              <div>
+                <div class="dc-label">Risk &amp; Derivatives</div>
+                <div class="dc-value">+44 20 7946 0824</div>
+              </div>
+            </div>
+            <div class="dc-item">
+              <div class="dc-icon">🚢</div>
+              <div>
+                <div class="dc-label">Logistics &amp; Shipping</div>
+                <div class="dc-value">+44 20 7946 0825</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trading Hours -->
+          <div class="trading-hours">
+            <h3 style="font-size:0.82rem;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:16px">Trading Desk Hours</h3>
+            <div class="th-row"><span>Crude Oil</span><span class="th-hours">24/5 (Mon–Fri)</span></div>
+            <div class="th-row"><span>Natural Gas</span><span class="th-hours">24/5 (Mon–Fri)</span></div>
+            <div class="th-row"><span>Refined Products</span><span class="th-hours">06:00–22:00 GMT</span></div>
+            <div class="th-row"><span>OTC Derivatives</span><span class="th-hours">07:00–19:00 GMT</span></div>
+            <div class="th-row"><span>Emergency Line</span><span class="th-green">24/7</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section bg-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQs</span>
+        <h2 class="section-title">Frequently Asked <span class="gradient-text">Questions</span></h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item reveal stagger-1">
+          <h4>What is the minimum deposit to open a trading account?</h4>
+          <p>Our Professional account requires a minimum deposit of $25,000. Institutional accounts start at $250,000. Contact us to discuss tailored arrangements for your business.</p>
+        </div>
+        <div class="faq-item reveal stagger-2">
+          <h4>Which commodities can I trade on PetraTrade?</h4>
+          <p>We offer trading across all major energy commodities: crude oil (WTI, Brent, Dubai, regional grades), natural gas (Henry Hub, TTF, NBP), LNG, refined products (gasoline, diesel, jet fuel, fuel oil), and energy derivatives including futures, options, and swaps.</p>
+        </div>
+        <div class="faq-item reveal stagger-3">
+          <h4>Do you offer physical delivery of commodities?</h4>
+          <p>Yes. PetraTrade facilitates physical delivery for qualified counterparties. We have an extensive logistics network including vessel chartering, pipeline nominations, and terminal storage across all major trading hubs.</p>
+        </div>
+        <div class="faq-item reveal stagger-4">
+          <h4>Is PetraTrade regulated?</h4>
+          <p>Yes. PetraTrade Ltd is authorised and regulated by the Financial Conduct Authority (FCA) in the UK (FRN: 803412). We are also registered with the CFTC/NFA in the US and hold licences from MAS (Singapore), FSRA (UAE), and other jurisdictions.</p>
+        </div>
+        <div class="faq-item reveal stagger-5">
+          <h4>Can I access the platform via API?</h4>
+          <p>Yes. We provide REST and WebSocket APIs for real-time market data, order management, and position reporting. FIX 4.2 and FIX 4.4 protocols are available for institutional connectivity. API documentation is available to registered clients.</p>
+        </div>
+        <div class="faq-item reveal stagger-6">
+          <h4>What support do you offer to new clients?</h4>
+          <p>All new clients are assigned a dedicated account manager and have access to our 24/7 trading desk. We also provide onboarding training, platform walkthroughs, and market research to help you get started.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><span class="logo-icon">⬡</span><span>Petra<strong>Trade</strong></span></a>
+          <p class="footer-tagline">Global energy trading and distribution solutions for the modern energy market.</p>
+          <div class="social-links"><a href="#" class="social-link">in</a><a href="#" class="social-link">𝕏</a><a href="#" class="social-link">B</a></div>
+        </div>
+        <div class="footer-col"><h4>Trading</h4><ul><li><a href="trading.html">Platform</a></li><li><a href="#">Crude Oil</a></li><li><a href="#">Natural Gas</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Compliance</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul class="contact-list"><li>📞 +44 20 7946 0820</li><li>✉️ trading@petratrade.com</li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 PetraTrade Ltd. Authorised and regulated by the FCA. All rights reserved.</p>
+        <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Risk Disclosure</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

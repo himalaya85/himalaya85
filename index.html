@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetraTrade — Oil & Gas Trading & Distribution</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⬡</span>
+        <span>Petra<strong>Trade</strong></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#market">Markets</a></li>
+        <li><a href="trading.html">Trading</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="trading.html" class="btn btn-primary nav-cta">Start Trading</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-badge animate-fadeup">Global Energy Markets</div>
+      <h1 class="hero-title animate-fadeup delay-1">
+        Trade & Distribute<br /><span class="gradient-text">Oil &amp; Gas</span><br />With Confidence
+      </h1>
+      <p class="hero-subtitle animate-fadeup delay-2">
+        Access real-time crude oil, natural gas, and refined products markets.
+        End-to-end trading, logistics, and distribution solutions for energy companies worldwide.
+      </p>
+      <div class="hero-actions animate-fadeup delay-3">
+        <a href="trading.html" class="btn btn-primary btn-lg">Open Trading Account</a>
+        <a href="#services" class="btn btn-outline btn-lg">Explore Services</a>
+      </div>
+      <div class="hero-stats animate-fadeup delay-4">
+        <div class="stat">
+          <span class="stat-val">$4.2B+</span>
+          <span class="stat-label">Annual Volume</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-val">120+</span>
+          <span class="stat-label">Countries</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-val">2,400+</span>
+          <span class="stat-label">Corporate Clients</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-val">24/7</span>
+          <span class="stat-label">Live Markets</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- PRICE TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-label">LIVE PRICES</div>
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Do</span>
+        <h2 class="section-title">Comprehensive Energy <span class="gradient-text">Trading Solutions</span></h2>
+        <p class="section-sub">From upstream crude sourcing to downstream distribution, PetraTrade delivers integrated energy market access at every stage of the supply chain.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🛢️</div>
+          <h3>Crude Oil Trading</h3>
+          <p>Trade WTI, Brent, Dubai, and regional crude grades with competitive spreads and deep liquidity. Access spot and forward contracts across all major global benchmarks.</p>
+          <ul class="service-features">
+            <li>Spot &amp; term contracts</li>
+            <li>Hedging strategies</li>
+            <li>Price risk management</li>
+            <li>Multi-grade execution</li>
+          </ul>
+          <a href="trading.html" class="service-link">Learn more →</a>
+        </div>
+        <div class="service-card featured">
+          <div class="service-badge">Most Popular</div>
+          <div class="service-icon">🔥</div>
+          <h3>Natural Gas &amp; LNG</h3>
+          <p>Comprehensive natural gas and LNG trading across Henry Hub, TTF, NBP and Asian LNG markets. Flexible supply solutions for utilities, industrials and power generators.</p>
+          <ul class="service-features">
+            <li>Pipeline &amp; LNG supply</li>
+            <li>Storage optimization</li>
+            <li>Swing &amp; baseload contracts</li>
+            <li>Seasonal price structures</li>
+          </ul>
+          <a href="trading.html" class="service-link">Learn more →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⛽</div>
+          <h3>Refined Products</h3>
+          <p>Gasoline, diesel, jet fuel, fuel oil and petrochemical feedstocks. We deliver refined product solutions across Atlantic Basin, Mediterranean and Asia-Pacific markets.</p>
+          <ul class="service-features">
+            <li>Diesel &amp; gasoline supply</li>
+            <li>Jet fuel &amp; aviation</li>
+            <li>Marine bunker fuel</li>
+            <li>Petrochemical feedstocks</li>
+          </ul>
+          <a href="trading.html" class="service-link">Learn more →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🚢</div>
+          <h3>Logistics &amp; Distribution</h3>
+          <p>End-to-end supply chain management including chartering, pipeline access, terminal storage, and last-mile distribution. We move energy efficiently and safely worldwide.</p>
+          <ul class="service-features">
+            <li>Vessel chartering</li>
+            <li>Pipeline nominations</li>
+            <li>Terminal &amp; storage</li>
+            <li>Fleet management</li>
+          </ul>
+          <a href="contact.html" class="service-link">Learn more →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Risk Management</h3>
+          <p>Sophisticated hedging and price risk solutions using futures, options, and OTC derivatives. Our structuring desk crafts bespoke strategies aligned with your risk appetite.</p>
+          <ul class="service-features">
+            <li>Futures &amp; options</li>
+            <li>OTC derivatives</li>
+            <li>Portfolio analytics</li>
+            <li>VaR reporting</li>
+          </ul>
+          <a href="contact.html" class="service-link">Learn more →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌍</div>
+          <h3>Market Intelligence</h3>
+          <p>Proprietary research, fundamental analysis and price forecasting from our team of expert energy analysts. Stay ahead of market movements with actionable intelligence.</p>
+          <ul class="service-features">
+            <li>Daily price reports</li>
+            <li>Supply/demand outlooks</li>
+            <li>Geopolitical analysis</li>
+            <li>Custom research</li>
+          </ul>
+          <a href="contact.html" class="service-link">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET DATA -->
+  <section class="section bg-dark" id="market">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Live Markets</span>
+        <h2 class="section-title">Real-Time <span class="gradient-text">Commodity Prices</span></h2>
+        <p class="section-sub">Track global energy commodity prices updated in real time across all major exchanges and OTC markets.</p>
+      </div>
+      <div class="market-layout">
+        <div class="market-table-wrap">
+          <div class="market-tabs">
+            <button class="tab-btn active" data-tab="crude">Crude Oil</button>
+            <button class="tab-btn" data-tab="gas">Natural Gas</button>
+            <button class="tab-btn" data-tab="refined">Refined</button>
+          </div>
+          <table class="market-table" id="marketTable">
+            <thead>
+              <tr>
+                <th>Commodity</th>
+                <th>Price</th>
+                <th>Change</th>
+                <th>Change %</th>
+                <th>High</th>
+                <th>Low</th>
+                <th>Volume</th>
+              </tr>
+            </thead>
+            <tbody id="marketBody"></tbody>
+          </table>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-header">
+            <span class="chart-title" id="chartTitle">WTI Crude Oil</span>
+            <div class="chart-timeframes">
+              <button class="tf-btn active" data-tf="1D">1D</button>
+              <button class="tf-btn" data-tf="1W">1W</button>
+              <button class="tf-btn" data-tf="1M">1M</button>
+              <button class="tf-btn" data-tf="3M">3M</button>
+            </div>
+          </div>
+          <canvas id="priceChart" width="480" height="260"></canvas>
+          <div class="chart-legend">
+            <div class="legend-item"><span class="legend-dot green"></span> Price</div>
+            <div class="legend-item"><span class="legend-dot amber"></span> MA(20)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="why-layout">
+        <div class="why-left">
+          <span class="section-tag">Why PetraTrade</span>
+          <h2 class="section-title">The Edge That <span class="gradient-text">Drives Results</span></h2>
+          <p class="why-text">Since 2004, PetraTrade has been at the forefront of global energy trading. We combine deep market expertise, proprietary technology, and an extensive network of counterparties to give our clients a genuine competitive advantage.</p>
+          <div class="features-list">
+            <div class="feature-item">
+              <div class="feature-check">✓</div>
+              <div>
+                <strong>Deep Liquidity</strong>
+                <p>Access to over 300 counterparties across all major energy trading hubs globally.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">✓</div>
+              <div>
+                <strong>Regulatory Excellence</strong>
+                <p>Fully licensed and regulated in the UK, EU, US, and Singapore. EMIR and Dodd-Frank compliant.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">✓</div>
+              <div>
+                <strong>Technology-First</strong>
+                <p>Proprietary trading platform with millisecond execution, API connectivity, and advanced analytics.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-check">✓</div>
+              <div>
+                <strong>Dedicated Support</strong>
+                <p>Senior energy traders and analysts available 24/7 to support your trading operations.</p>
+              </div>
+            </div>
+          </div>
+          <a href="about.html" class="btn btn-primary mt-4">Our Story</a>
+        </div>
+        <div class="why-right">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-icon">🏆</div>
+              <div class="metric-val counter" data-target="20">0</div>
+              <div class="metric-label">Years of Excellence</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">🌐</div>
+              <div class="metric-val counter" data-target="120">0</div>
+              <div class="metric-label">Countries Served</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">👥</div>
+              <div class="metric-val counter" data-target="2400">0</div>
+              <div class="metric-label">Active Clients</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">📈</div>
+              <div class="metric-val">$4.2B+</div>
+              <div class="metric-label">Annual Trade Volume</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">⚡</div>
+              <div class="metric-val">2ms</div>
+              <div class="metric-label">Avg. Execution Time</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-icon">🔒</div>
+              <div class="metric-val">99.98%</div>
+              <div class="metric-label">Platform Uptime</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section bg-dark" id="news">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Market Insights</span>
+        <h2 class="section-title">Latest <span class="gradient-text">Energy News</span></h2>
+        <p class="section-sub">Expert analysis and market commentary from our team of energy specialists.</p>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="container cta-inner">
+      <h2>Ready to Trade Global Energy Markets?</h2>
+      <p>Open an account in minutes. Access real-time prices, deep liquidity, and expert support across crude oil, natural gas, and refined products.</p>
+      <div class="cta-actions">
+        <a href="trading.html" class="btn btn-primary btn-lg">Open Account</a>
+        <a href="contact.html" class="btn btn-outline btn-lg">Talk to a Trader</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="section partners-section">
+    <div class="container">
+      <p class="partners-label">Trusted by leading energy companies worldwide</p>
+      <div class="partners-track" id="partnersTrack"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo logo-light">
+            <span class="logo-icon">⬡</span>
+            <span>Petra<strong>Trade</strong></span>
+          </a>
+          <p class="footer-tagline">Global energy trading and distribution solutions for the modern energy market.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-link" aria-label="Bloomberg">B</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Trading</h4>
+          <ul>
+            <li><a href="trading.html">Trading Platform</a></li>
+            <li><a href="trading.html#crude">Crude Oil</a></li>
+            <li><a href="trading.html#gas">Natural Gas</a></li>
+            <li><a href="trading.html#refined">Refined Products</a></li>
+            <li><a href="trading.html#derivatives">Derivatives</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html">All Services</a></li>
+            <li><a href="services.html#logistics">Logistics</a></li>
+            <li><a href="services.html#risk">Risk Management</a></li>
+            <li><a href="services.html#research">Market Research</a></li>
+            <li><a href="services.html#storage">Storage Solutions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#team">Leadership</a></li>
+            <li><a href="about.html#compliance">Compliance</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="contact-list">
+            <li>📍 1 Canada Square, Canary Wharf, London E14 5AB</li>
+            <li>📞 +44 20 7946 0820</li>
+            <li>✉️ trading@petratrade.com</li>
+            <li>🕐 24/7 Trading Desk</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 PetraTrade Ltd. All rights reserved. PetraTrade is authorised and regulated by the Financial Conduct Authority (FCA). Trading energy commodities carries risk. Past performance is not indicative of future results.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Risk Disclosure</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/ticker.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/market.js"></script>
+</body>
+</html>

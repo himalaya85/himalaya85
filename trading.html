@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trading Platform — PetraTrade</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/trading.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⬡</span>
+        <span>Petra<strong>Trade</strong></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#market">Markets</a></li>
+        <li><a href="trading.html" style="color:var(--accent)">Trading</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="btn btn-primary nav-cta">Get Started</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-content">
+        <span class="section-tag">Trading Platform</span>
+        <h1 class="page-title">Professional <span class="gradient-text">Energy Trading</span></h1>
+        <p class="page-subtitle">Institutional-grade tools for crude oil, natural gas, refined products and derivatives trading. Real-time data, deep liquidity, millisecond execution.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADING PLATFORM UI -->
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="platform-layout">
+
+        <!-- LEFT: Order Book & Ticket -->
+        <div class="platform-sidebar">
+
+          <!-- Order Ticket -->
+          <div class="trade-ticket">
+            <div class="ticket-header">
+              <h3>New Order</h3>
+              <div class="ticket-tabs">
+                <button class="tt-btn active" id="buyBtn">Buy</button>
+                <button class="tt-btn" id="sellBtn">Sell</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Instrument</label>
+              <select id="instrumentSelect" class="form-control">
+                <option>WTI Crude Oil (CL)</option>
+                <option>Brent Crude (CO)</option>
+                <option>Henry Hub Gas (NG)</option>
+                <option>TTF Natural Gas</option>
+                <option>RBOB Gasoline (RB)</option>
+                <option>ULSD Diesel (HO)</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Order Type</label>
+                <select class="form-control" id="orderType">
+                  <option>Market</option>
+                  <option>Limit</option>
+                  <option>Stop</option>
+                  <option>Stop-Limit</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Quantity (lots)</label>
+                <input type="number" class="form-control" value="10" min="1" id="qty" />
+              </div>
+            </div>
+            <div class="form-group" id="limitPriceGroup" style="display:none">
+              <label>Limit Price ($/bbl)</label>
+              <input type="number" class="form-control" id="limitPrice" placeholder="0.00" step="0.01" />
+            </div>
+            <div class="price-display" id="priceDisplay">
+              <div class="price-side bid">
+                <span class="ps-label">BID</span>
+                <span class="ps-price" id="bidPrice">82.41</span>
+              </div>
+              <div class="price-spread" id="spreadDisplay">0.06</div>
+              <div class="price-side ask">
+                <span class="ps-label">ASK</span>
+                <span class="ps-price" id="askPrice">82.47</span>
+              </div>
+            </div>
+            <div class="order-summary">
+              <div class="os-row"><span>Notional Value</span><span id="notionalVal">$824,400</span></div>
+              <div class="os-row"><span>Margin Required</span><span id="marginVal">$82,440</span></div>
+              <div class="os-row"><span>Commission</span><span>$0.08/bbl</span></div>
+            </div>
+            <button class="btn-submit" id="submitOrder">Place Buy Order</button>
+            <p class="ticket-disclaimer">Trading commodities involves significant risk. Past performance is not indicative of future results.</p>
+          </div>
+
+          <!-- Order Book -->
+          <div class="order-book">
+            <h3 class="ob-title">Order Book — WTI Crude</h3>
+            <div class="ob-header">
+              <span>Price</span><span>Volume</span><span>Total</span>
+            </div>
+            <div class="ob-asks" id="obAsks"></div>
+            <div class="ob-mid" id="obMid">82.44 <span class="ob-mid-label">LAST</span></div>
+            <div class="ob-bids" id="obBids"></div>
+          </div>
+        </div>
+
+        <!-- CENTRE: Chart + Positions -->
+        <div class="platform-main">
+
+          <!-- Chart toolbar -->
+          <div class="chart-toolbar">
+            <select class="form-control ct-select" id="chartInstrument">
+              <option>WTI Crude Oil</option>
+              <option>Brent Crude</option>
+              <option>Henry Hub Gas</option>
+              <option>RBOB Gasoline</option>
+            </select>
+            <div class="chart-timeframes">
+              <button class="tf-btn active" data-tf="5M">5M</button>
+              <button class="tf-btn" data-tf="1H">1H</button>
+              <button class="tf-btn" data-tf="4H">4H</button>
+              <button class="tf-btn" data-tf="1D">1D</button>
+              <button class="tf-btn" data-tf="1W">1W</button>
+            </div>
+            <div class="chart-type-btns">
+              <button class="ct-btn active" id="candleBtn" title="Candlestick">📊</button>
+              <button class="ct-btn" id="lineBtn" title="Line">📈</button>
+            </div>
+          </div>
+
+          <!-- Main chart -->
+          <div class="main-chart-wrap">
+            <canvas id="tradingChart"></canvas>
+            <div class="chart-overlay-stats" id="chartStats">
+              <span class="cos-item green">O: 81.90</span>
+              <span class="cos-item green">H: 83.15</span>
+              <span class="cos-item red">L: 81.42</span>
+              <span class="cos-item green">C: <strong>82.44</strong></span>
+              <span class="cos-item">Vol: 1.24M</span>
+            </div>
+          </div>
+
+          <!-- Positions Table -->
+          <div class="positions-panel">
+            <div class="positions-tabs">
+              <button class="pos-tab active">Open Positions (3)</button>
+              <button class="pos-tab">Orders (2)</button>
+              <button class="pos-tab">Trade History</button>
+              <button class="pos-tab">P&amp;L</button>
+            </div>
+            <table class="positions-table">
+              <thead>
+                <tr>
+                  <th>Instrument</th>
+                  <th>Side</th>
+                  <th>Qty (lots)</th>
+                  <th>Open Price</th>
+                  <th>Current</th>
+                  <th>P&amp;L</th>
+                  <th>Margin</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="positionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RIGHT: Market Watch + News Feed -->
+        <div class="platform-right">
+          <div class="market-watch">
+            <h3 class="mw-title">Market Watch</h3>
+            <div class="mw-list" id="mwList"></div>
+          </div>
+          <div class="news-feed">
+            <h3 class="nf-title">News Feed</h3>
+            <div class="nf-list" id="nfList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM FEATURES -->
+  <section class="section bg-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Platform Features</span>
+        <h2 class="section-title">Everything You Need to <span class="gradient-text">Trade Professionally</span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card reveal stagger-1">
+          <div class="feat-icon">⚡</div>
+          <h4>Ultra-Low Latency</h4>
+          <p>Sub-2ms order execution via co-located servers at CME, ICE, and major OTC platforms. Never miss a market move.</p>
+        </div>
+        <div class="feat-card reveal stagger-2">
+          <div class="feat-icon">📡</div>
+          <h4>Level II Data</h4>
+          <p>Full depth-of-market with order book visualisation across all energy futures and OTC markets.</p>
+        </div>
+        <div class="feat-card reveal stagger-3">
+          <div class="feat-icon">🤖</div>
+          <h4>Algorithmic Trading</h4>
+          <p>Deploy custom algorithms via our REST API and FIX protocol. Backtest strategies on 20 years of tick data.</p>
+        </div>
+        <div class="feat-card reveal stagger-4">
+          <div class="feat-icon">🛡️</div>
+          <h4>Risk Controls</h4>
+          <p>Pre-trade risk checks, position limits, margin calls, and real-time P&amp;L monitoring to protect your capital.</p>
+        </div>
+        <div class="feat-card reveal stagger-5">
+          <div class="feat-icon">📱</div>
+          <h4>Multi-Device</h4>
+          <p>Full-featured web platform, iOS, and Android apps. Sync positions and orders across all your devices instantly.</p>
+        </div>
+        <div class="feat-card reveal stagger-6">
+          <div class="feat-icon">🔗</div>
+          <h4>API Access</h4>
+          <p>REST and WebSocket APIs with comprehensive documentation. FIX 4.2/4.4 support for institutional integration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT TIERS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Account Types</span>
+        <h2 class="section-title">Choose Your <span class="gradient-text">Trading Account</span></h2>
+        <p class="section-sub">Flexible account structures for individual traders, corporate desks, and institutional asset managers.</p>
+      </div>
+      <div class="tiers-grid">
+        <div class="tier-card reveal">
+          <div class="tier-name">Professional</div>
+          <div class="tier-price">$25,000 <span>min. deposit</span></div>
+          <ul class="tier-features">
+            <li>✓ All energy futures &amp; OTC</li>
+            <li>✓ 10:1 leverage</li>
+            <li>✓ Real-time L1 market data</li>
+            <li>✓ Web &amp; mobile platform</li>
+            <li>✓ Standard commissions</li>
+            <li>✓ Email &amp; chat support</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center">Apply Now</a>
+        </div>
+        <div class="tier-card featured reveal delay-1">
+          <div class="tier-badge">Recommended</div>
+          <div class="tier-name">Institutional</div>
+          <div class="tier-price">$250,000 <span>min. deposit</span></div>
+          <ul class="tier-features">
+            <li>✓ All markets + OTC derivatives</li>
+            <li>✓ 20:1 leverage</li>
+            <li>✓ Level II + depth of market</li>
+            <li>✓ API &amp; FIX connectivity</li>
+            <li>✓ Reduced commissions</li>
+            <li>✓ Dedicated account manager</li>
+            <li>✓ Priority 24/7 support</li>
+            <li>✓ Custom reporting</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center">Apply Now</a>
+        </div>
+        <div class="tier-card reveal delay-2">
+          <div class="tier-name">Prime</div>
+          <div class="tier-price">$1,000,000 <span>min. deposit</span></div>
+          <ul class="tier-features">
+            <li>✓ Full product suite</li>
+            <li>✓ Custom leverage</li>
+            <li>✓ Co-location services</li>
+            <li>✓ White-label platform</li>
+            <li>✓ Zero commission tiers</li>
+            <li>✓ Senior trader desk access</li>
+            <li>✓ Bespoke risk solutions</li>
+            <li>✓ Credit lines available</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">⬡</span>
+            <span>Petra<strong>Trade</strong></span>
+          </a>
+          <p class="footer-tagline">Global energy trading and distribution solutions for the modern energy market.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">in</a>
+            <a href="#" class="social-link">𝕏</a>
+            <a href="#" class="social-link">B</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Trading</h4><ul><li><a href="trading.html">Platform</a></li><li><a href="#">Crude Oil</a></li><li><a href="#">Natural Gas</a></li><li><a href="#">Derivatives</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="#">Careers</a></li><li><a href="#">Compliance</a></li></ul></div>
+        <div class="footer-col"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Risk Disclosure</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul class="contact-list"><li>📞 +44 20 7946 0820</li><li>✉️ trading@petratrade.com</li><li>🕐 24/7 Trading Desk</li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 PetraTrade Ltd. Authorised and regulated by the FCA. Trading commodities carries risk of loss.</p>
+        <div class="footer-legal"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Risk Disclosure</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/ticker.js"></script>
+  <script src="js/trading-platform.js"></script>
+</body>
+</html>
